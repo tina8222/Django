@@ -1,0 +1,18 @@
+{% extends 'polls/base.html' %}
+
+{% block title %}Polls{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Available Polls</h1>
+
+<div class="list-group">
+{% for q in questions %}
+    <a href="{% url 'polls:detail' q.id %}"
+       class="list-group-item list-group-item-action">
+        {{ q.question_text }}
+    </a>
+{% empty %}
+    <p class="text-muted">No polls available.</p>
+{% endfor %}
+</div>
+{% endblock %}
